@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <script type="importmap">{"imports":{"three":"./assets/three/three.module.js","three/addons/":"./assets/three/addons/"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Polybrick: Blender models for Roblox games</title>
+<title>blasthip: Blender models for Roblox games</title>
 <meta name="description" content="Vehicles, characters, buildings and nature kits modelled in Blender and exported as .fbx for Roblox Studio.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Polybrick: Blender models for Roblox games">
+<meta property="og:title" content="blasthip: Blender models for Roblox games">
 <meta property="og:description" content="Trucks, characters and map kits modelled in Blender for Roblox Studio.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,6 +50,12 @@
   #request .request__photo img { width: 100%; height: 100%; object-fit: cover; }
   #process .panel { --p-h: 300px; }
   .close__media > img { object-position: 50% 70%; }
+  #about .about__text { display: grid; gap: var(--s-4); }
+  #about .about__text p { font-size: var(--t-lead); line-height: 1.5; color: var(--ink); max-width: 46ch; margin: 0; }
+  #about .about__photo { border-radius: var(--r-lg); overflow: clip; aspect-ratio: 4 / 5; max-height: 620px; justify-self: stretch; }
+  #about .about__photo img { width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 640px) and (max-width: 1023px) { #about .grid > .span-5 { grid-column: 1 / span 6; } #about .about__photo { grid-column: 7 / span 6; aspect-ratio: 5 / 9; max-height: none; } }
+  @media (max-width: 639px) { #about .about__photo { aspect-ratio: 4 / 3; margin-top: var(--s-6); } }
   /* the services viewer: rows switch on click, arrows step through the models, the stage holds one WebGL canvas */
   .viewer__rows > li { padding: 0; }
   .viewer__row { all: unset; box-sizing: border-box; display: grid; gap: var(--s-2); width: 100%; padding: var(--s-3) 0; cursor: pointer; color: var(--ink); }
@@ -134,8 +140,9 @@
       </div>
       <div class="nav__item"><a class="nav__link" href="#services">Services</a></div>
       <div class="nav__item"><a class="nav__link" href="#process">Process</a></div>
+      <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
     </nav>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Polybrick</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>blasthip</a>
     <div class="nav__actions">
       <a class="btn btn--primary" href="#request">Request a model</a>
     </div>
@@ -268,6 +275,22 @@
     </div>
   </section>
 
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div class="section-head"><h2 id="about-h">About me</h2></div>
+          <div class="about__text">
+            <p>I'm blasthip, a computer science student who builds 3D models for Roblox games in Blender.</p>
+            <p>Most of my work so far is for Pinepeak, an off-road game: premium trucks, cars, wheels, garages and a whole coastal map kit. On the side I make stylised and horror characters like CandyGirl and the TopHat Toon.</p>
+            <p>Studying code means I think about how a model will be used in Studio, not only how it looks: named parts, sensible pivots and meshes light enough for phones.</p>
+          </div>
+        </div>
+        <div class="about__photo span-6 start-7"><img src="assets/posters/lodge.jpg" alt="A two-storey lodge with a green roof and a wraparound porch" loading="lazy" data-source="client" data-subject="Lodge"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="request" style="--hm: 2" aria-labelledby="request-h">
     <div class="wrap">
       <div class="grid grid--top">
@@ -278,7 +301,7 @@
           </div>
           <div class="request__photo"><img src="assets/work/cottage.jpg" alt="A keeper's cottage from the Tidebreak Coast kit" loading="lazy" data-source="client" data-subject="Keeper cottage"></div>
         </div>
-        <form class="form span-6 start-7" action="mailto:hello@polybrick.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your model request is in. I reply by email with a quote." novalidate>
+        <form class="form span-6 start-7" action="mailto:hello@blasthip.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your model request is in. I reply by email with a quote." novalidate>
           <div class="field"><label for="f-name">Name</label>
             <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
             <p class="field__error" id="f-name-err" hidden>Write your name or your studio's name.</p></div>
@@ -311,16 +334,16 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Polybrick</a>
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>blasthip</a>
           <p class="footer__lede">Blender models for Roblox games.</p>
         </div>
         <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#work">Vehicles</a></li><li><a href="#work">Characters</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Services</h3><ul><li><a href="#services">Buildings</a></li><li><a href="#services">Nature kits</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Process</h3><ul><li><a href="#process">Steps</a></li><li><a href="#files">Files</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Request</h3><ul><li><a href="#request">Brief form</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Request</h3><ul><li><a href="#about">About me</a></li><li><a href="#request">Brief form</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 Polybrick</span>
+        <span>&copy; 2026 blasthip</span>
         <div class="socials"></div>
       </div>
     </div>

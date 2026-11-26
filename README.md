@@ -1,4 +1,4 @@
-# Polybrick — Blender models for Roblox games
+# blasthip — Blender models for Roblox games
 
 A static portfolio site. No build step: every file here is served as is.
 
@@ -51,6 +51,6 @@ If you use `.glb` files, change the `fetchModel` function in `viewer.js` to simp
 
 ## Still to change
 
-- The name **Polybrick** is a placeholder (nav, footer, title).
-- The request form sends to `hello@polybrick.example`: put your real address in `index.html`, or point the form at a service such as Formspree.
+- The about text in the `#about` section is a first draft: edit it in `index.html`.
+- The request form sends to `hello@blasthip.example`: put your real address in `index.html`, or point the form at a service such as Formspree.
 - Check the lines about how you work: "Priced per model from your brief", "I reply by email with a quote", and the three process steps.
