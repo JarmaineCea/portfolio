@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"./assets/three/three.module.js","three/addons/":"./assets/three/addons/"}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polybrick: Blender models for Roblox games</title>
+<meta name="description" content="Vehicles, characters, buildings and nature kits modelled in Blender and exported as .fbx for Roblox Studio.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Polybrick: Blender models for Roblox games">
+<meta property="og:description" content="Trucks, characters and map kits modelled in Blender for Roblox Studio.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ecebe7">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ecebe7; --p-surface: #e1dfd9; --p-ink: #38450f; --p-muted: #5a6537;
+  --p-accent: #38450f; --p-accent-ink: #ecebe7; --p-action: #38450f; --p-action-ink: #ecebe7;
+  --p-inv-bg: #38450f; --p-inv-surface: #435020; --p-inv-ink: #ecebe7; --p-inv-muted: #bbbfaf;
+  --p-inv-accent: #ecebe7; --p-inv-accent-ink: #38450f; --p-inv-action: #ecebe7; --p-inv-action-ink: #38450f;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.012em;
+  --display-tracking-xl: -0.016em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<!-- page CSS: inside visuals only -->
+<style>
+  .hero--split .hero__media img { object-position: 50% 62%; }
+  #request .request__photo { margin-top: var(--s-7); border-radius: var(--r-lg); overflow: clip; aspect-ratio: 4 / 3; }
+  #request .request__photo img { width: 100%; height: 100%; object-fit: cover; }
+  #process .panel { --p-h: 300px; }
+  .close__media > img { object-position: 50% 70%; }
+  /* the services viewer: rows switch on click, arrows step through the models, the stage holds one WebGL canvas */
+  .viewer__rows > li { padding: 0; }
+  .viewer__row { all: unset; box-sizing: border-box; display: grid; gap: var(--s-2); width: 100%; padding: var(--s-3) 0; cursor: pointer; color: var(--ink); }
+  .viewer__row .rows__name::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: var(--s-2); border-radius: 50%; background: var(--ink); vertical-align: middle; opacity: 0; transition: opacity var(--dur, 200ms); }
+  .viewer__row.is-on .rows__name::after { opacity: 1; }
+  .viewer__rows > li:has(.is-on) { border-bottom-color: var(--ink); }
+  .viewer__row:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+  .viewer__desc { font-size: var(--t-body); line-height: 1.6; max-width: 46ch; }
+  .viewer { display: flex; flex-direction: column; gap: var(--s-3); align-self: stretch; min-height: 0; }
+  .viewer__stage { position: relative; flex: 1 1 auto; min-height: 200px; border-radius: var(--r-lg); overflow: clip; background: #dcdad2; touch-action: pan-y; }
+  .viewer__stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+  .viewer__stage > canvas:active { cursor: grabbing; }
+  .viewer__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  [data-viewer].is-3d .viewer__poster, [data-viewer].is-still .viewer__hint { display: none; }
+  .viewer__hint { position: absolute; right: var(--s-4); top: var(--s-4); font-size: var(--t-label); font-weight: 500; color: var(--muted); }
+  [data-viewer].is-loading .viewer__hint::before { content: "Loading · "; }
+  .viewer__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+  .viewer__label { margin: 0; font-weight: 500; }
+  .viewer__arrows { display: flex; gap: var(--s-2); }
+  .viewer__arrow { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line-strong, currentColor); color: var(--ink); cursor: pointer; transition: transform 160ms, background-color 160ms; }
+  .viewer__arrow:hover { background: var(--g-alt, #e1dfd9); transform: translateY(-1px); }
+  .viewer__arrow:active { transform: translateY(1px); }
+  .viewer__arrow:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+  .viewer__arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #services .viewer__rows { grid-column: 1 / span 6; }
+    #services .viewer { grid-column: 7 / span 6; }
+  }
+  @media (max-width: 639px) { .viewer__stage { flex: none; height: 300px; } }
+
+  #process .card p { color: var(--ink); }
+  @media (min-width: 1024px) and (max-width: 1279px) { #process { --h: 2; } }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #work .grid > .tile { grid-column: auto / span 4; }
+    #work { --h: 1; }
+    #work > .wrap { display: flex; flex-direction: column; row-gap: var(--s-6); }
+    #work > .wrap > * { flex: none; }
+    #process .grid > .card { grid-column: auto / span 4; }
+    #process .panel { --p-h: 380px; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #request .grid > .span-5 { grid-column: 1 / span 6; }
+    #request .grid > .form { grid-column: 7 / span 6; }
+    #request .request__photo { aspect-ratio: 3 / 4; }
+  }
+  @media (max-width: 639px) { #request .request__photo { aspect-ratio: 4 / 5; margin-top: var(--s-6); } #work .tile { --tile-ratio: 4 / 3 !important; } }
+  @media (max-width: 639px) { #process .panel { --p-h: 200px; } #work .tile__facts { display: none; } }
+</style>
+</head>
+<body>
+<!-- type: service
+     deal: hero split, nav nav-split, close close-photo, footer footer-columns, rhythm space, buttons tonal, mark arc,
+           palette olive-on-bone (a workbench-stone ground and one quiet olive, so the colour on the page comes from the models), type instrument-serif (hanken failed hero-lines at 45 characters)
+     moments: word-highlight in #files (statement section)
+     pictures: every render is the client's own model from Documents, rendered in one studio light -->
+
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#work">Work <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="#work">
+              <div class="panel"><img class="frame__img" src="assets/work/caribou.jpg" alt="Caribou, a white passenger van" loading="lazy"></div>
+              <span class="t-card">Vehicles</span>
+              <span class="t-small muted">Trucks, vans and cars for Pinepeak</span>
+            </a>
+            <a class="menu-card span-4" href="#work">
+              <div class="panel"><img class="frame__img" src="assets/work/puppet.jpg" alt="A horror puppet character in a pink tunic" loading="lazy"></div>
+              <span class="t-card">Characters</span>
+              <span class="t-small muted">Stylised and horror avatars</span>
+            </a>
+            <a class="menu-card span-4" href="#work">
+              <div class="panel"><img class="frame__img" src="assets/work/lighthouse.jpg" alt="A red and white lighthouse from the Tidebreak Coast kit" loading="lazy"></div>
+              <span class="t-card">Maps</span>
+              <span class="t-small muted">The Tidebreak Coast kit</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#services">Services</a></div>
+      <div class="nav__item"><a class="nav__link" href="#process">Process</a></div>
+    </nav>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Polybrick</a>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#request">Request a model</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Blender models for Roblox games</h1>
+        <p class="hero__lead">Off-road trucks, horror characters and whole map kits, modelled in Blender and exported as .fbx, ready to import into Roblox Studio.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#request">Request a model<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#work">See the work</a></div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="assets/work/wolverine.jpg" alt="Wolverine, a maroon off-road wagon with white trim and chrome wheels" fetchpriority="high" data-source="client" data-subject="Wolverine premium truck">
+        <div class="ly-float">
+          <div class="ly-float__row"><span>Pinepeak</span><span>Premium truck</span></div>
+          <div class="ly-float__title">Wolverine</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section g2" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="work-h">Recent models. <span class="muted">Vehicles and characters for Roblox games.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="tile span-4" style="--tile-ratio: 1">
+            <div class="tile__media"><img src="assets/work/caribou.jpg" alt="Caribou, a white passenger van with dark windows" loading="lazy" data-source="client" data-subject="Caribou truck"></div>
+            <div class="tile__head"><h3>Caribou van</h3></div>
+            <p class="tile__facts">Pinepeak premium vehicle</p>
+          </article>
+          <article class="tile span-4" style="--tile-ratio: 1">
+            <div class="tile__media"><img src="assets/work/glacier.jpg" alt="Glacier, a cream two-door off-roader" loading="lazy" data-source="client" data-subject="Glacier car"></div>
+            <div class="tile__head"><h3>Glacier car</h3></div>
+            <p class="tile__facts">Pinepeak starter car</p>
+          </article>
+          <article class="tile span-4" style="--tile-ratio: 1">
+            <div class="tile__media"><img src="assets/work/lighthouse.jpg" alt="A red and white lighthouse" loading="lazy" data-source="client" data-subject="Tidebreak lighthouse"></div>
+            <div class="tile__head"><h3>Lighthouse</h3></div>
+            <p class="tile__facts">Tidebreak Coast landmark</p>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="tile span-4" style="--tile-ratio: 1">
+          <div class="tile__media"><img src="assets/work/puppet.jpg" alt="A horror puppet with a sack head, a pink tunic and long striped legs" loading="lazy" data-source="client" data-subject="Horror puppet"></div>
+          <div class="tile__head"><h3>Horror puppet</h3></div>
+          <p class="tile__facts">Roblox export with PBR maps</p>
+        </article>
+        <article class="tile span-4" style="--tile-ratio: 1">
+          <div class="tile__media"><img src="assets/work/candygirl.jpg" alt="CandyGirl, a stylised character with big eyes and candy colours" loading="lazy" data-source="client" data-subject="CandyGirl"></div>
+          <div class="tile__head"><h3>CandyGirl</h3></div>
+          <p class="tile__facts">Roblox export in head, hair, body and legs</p>
+        </article>
+        <article class="tile span-4" style="--tile-ratio: 1">
+          <div class="tile__media"><img src="assets/work/tophat.jpg" alt="TopHat Toon, a doll-like character in a white shirt and a small top hat" loading="lazy" data-source="client" data-subject="TopHat Toon"></div>
+          <div class="tile__head"><h3>TopHat Toon</h3></div>
+          <p class="tile__facts">Roblox export with outline meshes</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services" style="--hm: 2" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="services-h">What I model. <span class="muted">Priced per model from your brief.</span></h2></div>
+      <div class="grid grid--top fill" data-viewer>
+        <ul class="rows span-5 viewer__rows">
+          <li><button class="viewer__row is-on" type="button" data-cat="vehicles" aria-pressed="true"><span class="rows__name">Vehicles</span><span class="viewer__desc">Paint, trim, glass and wheels as separate meshes, so you recolour in Studio.</span></button></li>
+          <li><button class="viewer__row" type="button" data-cat="characters" aria-pressed="false"><span class="rows__name">Characters</span><span class="viewer__desc">Stylised and horror characters, split into head, hair, body and legs.</span></button></li>
+          <li><button class="viewer__row" type="button" data-cat="buildings" aria-pressed="false"><span class="rows__name">Buildings</span><span class="viewer__desc">Garages, cabins, lodges and bridges with floors and props as their own parts.</span></button></li>
+          <li><button class="viewer__row" type="button" data-cat="nature" aria-pressed="false"><span class="rows__name">Nature kits</span><span class="viewer__desc">Trees, rocks, shrubs and ground plants in one palette, made to scatter.</span></button></li>
+          <li><button class="viewer__row" type="button" data-cat="wheels" aria-pressed="false"><span class="rows__name">Wheels and parts</span><span class="viewer__desc">Swappable wheel sets and suspension parts for a garage or shop.</span></button></li>
+        </ul>
+        <div class="viewer span-6 start-7">
+          <div class="viewer__stage">
+            <img class="viewer__poster" src="assets/posters/bulwark.jpg" alt="Bulwark" data-source="client" data-subject="Bulwark truck">
+            <span class="viewer__hint" aria-hidden="true">Drag to turn</span>
+          </div>
+          <div class="viewer__bar">
+            <p class="viewer__label" aria-live="polite"><span data-viewer-name>Bulwark</span> <span class="muted" data-viewer-count>1 of 12</span></p>
+            <div class="viewer__arrows">
+              <button class="viewer__arrow" type="button" data-viewer-prev aria-label="Previous model"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+              <button class="viewer__arrow" type="button" data-viewer-next aria-label="Next model"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="files" data-moment="word-highlight" aria-label="Every file">
+    <div class="wrap">
+      <p class="t-label">Every file</p>
+      <p class="mo-wh__text">Each model leaves Blender with its parts named, paint, trim and glass on their own meshes and every mesh light enough for phones, so it imports into Roblox Studio <strong>ready</strong> to colour and script.</p>
+    </div>
+  </section>
+
+  <section class="section" id="process" style="--hm: 2" aria-labelledby="process-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="process-h">A truck in 3 steps</h2></div>
+      <div class="grid">
+        <article class="card card--row card--open span-4">
+          <span class="step-num">1</span>
+          <h3>Block out the shape</h3>
+          <p>Proportions and wheelbase in plain grey, for you to approve before detail goes on.</p>
+          <div class="panel"><img class="frame__img" src="assets/work/badger-clay.jpg" alt="The Badger truck in plain grey" loading="lazy" data-source="client" data-subject="Badger blockout"></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <span class="step-num">2</span>
+          <h3>Clean the topology</h3>
+          <p>A wireframe pass keeps triangles where players look and drops them where they don't.</p>
+          <div class="panel"><img class="frame__img" src="assets/work/badger-wire.jpg" alt="The Badger truck with its wireframe showing" loading="lazy" data-source="client" data-subject="Badger wireframe"></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <span class="step-num">3</span>
+          <h3>Paint and export</h3>
+          <p>Paint, trim and glass on separate meshes, exported as .fbx for Roblox Studio.</p>
+          <div class="panel"><img class="frame__img" src="assets/work/badger.jpg" alt="The finished Badger truck in colour" loading="lazy" data-source="client" data-subject="Badger final"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="request" style="--hm: 2" aria-labelledby="request-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="request-h">Request a model</h2>
+            <p>Say what it is, which game it is for and when you need it. I reply by email with a quote.</p>
+          </div>
+          <div class="request__photo"><img src="assets/work/cottage.jpg" alt="A keeper's cottage from the Tidebreak Coast kit" loading="lazy" data-source="client" data-subject="Keeper cottage"></div>
+        </div>
+        <form class="form span-6 start-7" action="mailto:hello@polybrick.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your model request is in. I reply by email with a quote." novalidate>
+          <div class="field"><label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err" hidden>Write your name or your studio's name.</p></div>
+          <div class="field"><label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+          <div class="field field--full"><label for="f-model">What to model</label>
+            <textarea id="f-model" name="model" rows="3" required aria-describedby="f-model-err"></textarea>
+            <p class="field__error" id="f-model-err" hidden>Write what the model is and the game it is for.</p></div>
+          <div class="field"><label for="f-date">Needed by</label>
+            <input id="f-date" name="deadline" type="text" autocomplete="off" required aria-describedby="f-date-err">
+            <p class="field__error" id="f-date-err" hidden>Write the date you need the files.</p></div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Request a model</button></div>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">A model for your Roblox game</h2><p class="t-lead">Vehicles, characters, buildings and map kits.</p></div>
+        <a class="btn btn--primary" href="#request">Request a model<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="close__media"><img src="assets/work/lineup.jpg" alt="Four Pinepeak cars side by side: Marten, Kestrel, Dunewright and Glacier" loading="lazy" data-source="client" data-subject="Pinepeak car line-up"></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Polybrick</a>
+          <p class="footer__lede">Blender models for Roblox games.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#work">Vehicles</a></li><li><a href="#work">Characters</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Services</h3><ul><li><a href="#services">Buildings</a></li><li><a href="#services">Nature kits</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Process</h3><ul><li><a href="#process">Steps</a></li><li><a href="#files">Files</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Request</h3><ul><li><a href="#request">Brief form</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Polybrick</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/viewer.js"></script>
+</body>
+</html>
