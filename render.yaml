@@ -1,0 +1,11 @@
+# Render Blueprint: deploys this folder as a static site (no build step).
+services:
+  - type: web
+    runtime: static
+    name: portfolio
+    buildCommand: echo "No build step"
+    staticPublishPath: .
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800

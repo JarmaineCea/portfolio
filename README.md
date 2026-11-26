@@ -11,6 +11,16 @@ python -m http.server 8000
 # then open http://localhost:8000
 ```
 
+## Host it on Render
+
+This repo has a `render.yaml`, so Render sets it up for you:
+
+1. In the Render Dashboard: **New → Blueprint**, connect GitHub and pick this repository.
+2. Render reads `render.yaml` and creates a static site named `portfolio` (no build step, published from the repo root). Click **Apply**.
+3. It goes live at `https://portfolio-xxxx.onrender.com`. Every push to `main` redeploys it.
+
+Without the Blueprint: **New → Static Site**, pick the repo, leave the build command as `echo "No build step"` and set the publish directory to `.`.
+
 ## Host it on GitHub Pages
 
 1. Push this folder to a GitHub repository.
