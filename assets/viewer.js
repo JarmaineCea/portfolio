@@ -19,7 +19,8 @@ const MODELS = {
     ['rocks', 'Rocks'], ['shrubs', 'Shrubs'], ['plants', 'Ground plants'], ['logs', 'Stumps and logs']],
   wheels: [['wheelset', 'Wheel set'], ['gunmetal', 'Beadlock, gunmetal'], ['bronze', 'Beadlock, bronze'],
     ['silver', 'Beadlock, silver'], ['black', 'Steelie, black'], ['cream', 'Steelie, cream'], ['suspension', 'Suspension kit']],
-  ugc: [['fringe', 'Brown fringe hair'], ['blackhair', 'Black shaggy hair']],
+  ugc: [['fringe', 'Brown fringe hair'], ['blackhair', 'Black shaggy hair'], ['blackhair2', 'Black wavy hair'],
+    ['blackhair3', 'Black braided ponytail'], ['blackhair4', 'Black messy hair']],
 };
 
 const GATHER = new Set(['nature', 'wheels']);
