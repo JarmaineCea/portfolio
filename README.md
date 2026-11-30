@@ -35,7 +35,7 @@ Any static host works the same way (Netlify, Cloudflare Pages, Vercel: point it 
 |---|---|
 | `index.html` | The page: copy, layout and page styles |
 | `assets/viewer.js` | The 3D viewer in the "What I model" section: categories, arrows, drag to turn |
-| `assets/models/*.json` | Each model as glTF (JSON with the mesh data embedded), exported from the .blend files |
+| `assets/models/*.glb` | Each model as a binary glTF (.glb), exported from the .blend files |
 | `assets/posters/*.jpg` | A still of each model, shown until its 3D view has loaded |
 | `assets/work/*.jpg` | Renders for the hero, the work grid, the process steps, the request form and the footer |
 | `assets/three/` | three.js 0.160.0, bundled so the site needs no CDN |
@@ -43,11 +43,10 @@ Any static host works the same way (Netlify, Cloudflare Pages, Vercel: point it 
 
 ## Add or change a model in the viewer
 
-1. Export it from Blender as glTF (`.glb` is fine on your own host).
+1. Export it from Blender as glTF Binary (`.glb`).
 2. Put it in `assets/models/`, and a still in `assets/posters/` with the same name.
 3. Add it to the `MODELS` list at the top of `assets/viewer.js`, e.g. `['mytruck', 'My truck']`.
 
-If you use `.glb` files, change the `fetchModel` function in `viewer.js` to simply `return (await fetch(\`assets/models/${id}.glb\`)).arrayBuffer();` — the `.json` packing was only needed for the Claude artifact host.
 
 ## Still to change
 

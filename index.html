@@ -37,6 +37,9 @@
   --display-tracking: -0.012em;
   --display-tracking-xl: -0.016em;
 }
+/* the "Every file" statement is one sentence: it takes its own height, not a whole screen */
+main > section#files, main > section#files:not(.hero) { height: auto; min-height: 0; }
+main > section#files > .wrap { height: auto; }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -166,13 +169,13 @@
     <div class="wrap">
       <div class="group">
         <div class="section-head">
-          <h2 id="work-h">Recent models. <span class="muted">Vehicles and maps for Roblox games.</span></h2>
+          <h2 id="work-h">Recent models. <span class="muted">Vehicles, swords and UGCs for Roblox games.</span></h2>
         </div>
         <div class="grid">
           <article class="tile span-4" style="--tile-ratio: 1">
-            <div class="tile__media"><img src="assets/work/caribou.jpg" alt="Caribou, a white passenger van with dark windows" loading="lazy" data-source="client" data-subject="Caribou truck"></div>
-            <div class="tile__head"><h3>Caribou van</h3></div>
-            <p class="tile__facts">Pinepeak premium vehicle</p>
+            <div class="tile__media"><img src="assets/posters/heliodor.jpg" alt="Heliodor, a teal relic sword with a gold winged guard" loading="lazy"></div>
+            <div class="tile__head"><h3>Heliodor</h3></div>
+            <p class="tile__facts">Relic sword</p>
           </article>
           <article class="tile span-4" style="--tile-ratio: 1">
             <div class="tile__media"><img src="assets/work/glacier.jpg" alt="Glacier, a cream two-door off-roader" loading="lazy" data-source="client" data-subject="Glacier car"></div>
@@ -180,9 +183,9 @@
             <p class="tile__facts">Pinepeak starter car</p>
           </article>
           <article class="tile span-4" style="--tile-ratio: 1">
-            <div class="tile__media"><img src="assets/work/lighthouse.jpg" alt="A red and white lighthouse" loading="lazy" data-source="client" data-subject="Tidebreak lighthouse"></div>
-            <div class="tile__head"><h3>Lighthouse</h3></div>
-            <p class="tile__facts">Tidebreak Coast landmark</p>
+            <div class="tile__media"><img src="assets/posters/bunnyhat.jpg" alt="A leather bunny hat for Roblox avatars" loading="lazy"></div>
+            <div class="tile__head"><h3>Leather bunny hat</h3></div>
+            <p class="tile__facts">Roblox UGC accessory</p>
           </article>
         </div>
       </div>

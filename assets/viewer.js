@@ -28,19 +28,9 @@ const MODELS = {
 const GATHER = new Set(['nature', 'wheels']);
 
 async function fetchModel(id) {
-  const res = await fetch(`assets/models/${id}.json`);
+  const res = await fetch(`assets/models/${id}.glb`);
   if (!res.ok) throw new Error('model ' + id + ' ' + res.status);
-  const json = await res.json();
-  const uri = json.buffers[0].uri; delete json.buffers[0].uri;
-  const bin = Uint8Array.from(atob(uri.slice(uri.indexOf(',') + 1)), (c) => c.charCodeAt(0));
-  const pad = (n) => (4 - (n % 4)) % 4;
-  let jb = new TextEncoder().encode(JSON.stringify(json));
-  const jl = jb.length + pad(jb.length), bl = bin.length + pad(bin.length);
-  const out = new Uint8Array(12 + 8 + jl + 8 + bl); const v = new DataView(out.buffer);
-  v.setUint32(0, 0x46546C67, true); v.setUint32(4, 2, true); v.setUint32(8, out.length, true);
-  v.setUint32(12, jl, true); v.setUint32(16, 0x4E4F534A, true); out.fill(0x20, 20, 20 + jl); out.set(jb, 20);
-  v.setUint32(20 + jl, bl, true); v.setUint32(24 + jl, 0x004E4942, true); out.set(bin, 28 + jl);
-  return out.buffer;
+  return res.arrayBuffer();
 }
 const root = document.querySelector('[data-viewer]');
 if (root) {
@@ -63,7 +53,7 @@ if (root) {
 
   function init() {
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -76,7 +66,7 @@ if (root) {
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 1000);
     const sun = new THREE.DirectionalLight(0xffffff, 2.2);
-    sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.radius = 6;
+    sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0004; sun.shadow.radius = 6;
     scene.add(sun, sun.target, new THREE.HemisphereLight(0xffffff, 0xb9b4a6, 0.6));
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: 0.22 }));
     ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
@@ -86,10 +76,12 @@ if (root) {
     const loader = new GLTFLoader();
     let model = null, spin = 0;
     controls.addEventListener('start', () => { spin = 0; });
+    let dirty = true;   // draw only when something changed, not every frame
+    controls.addEventListener('change', () => { dirty = true; });
 
     function size() {
       const w = stage.clientWidth, h = stage.clientHeight;
-      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); dirty = true;
     }
     new ResizeObserver(size).observe(stage); size();
 
@@ -152,15 +144,23 @@ if (root) {
         model.rotation.y = reduce ? 0 : -Math.PI / 2;
         root.classList.add('is-3d'); root.classList.remove('is-loading');
         spin = reduce ? 0 : Math.PI / 2;   // one quarter turn on arrival, then it rests
+        dirty = true;
       }).catch((e) => { console.error('viewer load', id, e); if (my === token) root.classList.remove('is-loading'); });
     }
 
     let last = performance.now();
-    renderer.setAnimationLoop((t) => {
+    function tick(t) {
       const dt = Math.min((t - last) / 1000, 0.05); last = t;
-      if (spin > 0 && model) { const step = Math.min(spin, dt * 1.1); spin -= step; model.rotation.y = -spin; }
-      controls.update(); renderer.render(scene, camera);
-    });
+      if (spin > 0 && model) { const step = Math.min(spin, dt * 1.1); spin -= step; model.rotation.y = -spin; dirty = true; }
+      controls.update();   // fires 'change' while damping settles
+      if (dirty) { dirty = false; renderer.render(scene, camera); }
+    }
+    // the loop runs only while the viewer is on screen and the tab is visible
+    let onScreen = true;
+    const sync = () => { const go = onScreen && !document.hidden; renderer.setAnimationLoop(go ? tick : null); if (go) { last = performance.now(); dirty = true; } };
+    new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; sync(); }).observe(stage);
+    document.addEventListener('visibilitychange', sync);
+    sync();
     return { load };
   }
 
