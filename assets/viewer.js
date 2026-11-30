@@ -9,8 +9,6 @@ const MODELS = {
   vehicles: [['bulwark', 'Bulwark'], ['wolverine', 'Wolverine'], ['caribou', 'Caribou'], ['tamarack', 'Tamarack'],
     ['badger', 'Badger'], ['bison', 'Bison'], ['pika', 'Pika'], ['raptor', 'Raptor'],
     ['marten', 'Marten'], ['kestrel', 'Kestrel'], ['dunewright', 'Dunewright'], ['glacier', 'Glacier']],
-  characters: [['candygirl-horror', 'CandyGirl, horror'], ['candygirl', 'CandyGirl'], ['puppet', 'Horror puppet'],
-    ['tophat', 'TopHat Toon'], ['twisted', 'Twisted']],
   buildings: [['mountainhut', 'Mountain hut'], ['garage', 'Outpost garage'], ['basecamp', 'Base camp garage'],
     ['ranger', 'Ranger station'], ['lookout', 'Fire lookout'], ['aframe', 'A-frame cabin'], ['logcabin', 'Log cabin'],
     ['lodge', 'Lodge'], ['barn', 'Barn'], ['bridge', 'Covered bridge'], ['cottage', 'Keeper cottage'],
