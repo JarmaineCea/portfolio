@@ -23,6 +23,8 @@ const MODELS = {
     ['blackhair3', 'Black braided ponytail'], ['blackhair4', 'Black messy hair'],
     ['yellowhair', 'Yellow twin-tail hair'], ['bunnyhat', 'Leather bunny hat'], ['beret', 'Red beret'],
     ['crossnecklace', 'Silver cross necklace']],
+  swords: [['heliodor', 'Heliodor'], ['moontide', 'Moontide'], ['briarheart', 'Briarheart'],
+    ['viridiancanopy', 'Viridian Canopy'], ['vesperneedle', 'Vesper Needle'], ['gildedcipher', 'Gilded Cipher']],
 };
 
 const GATHER = new Set(['nature', 'wheels']);
